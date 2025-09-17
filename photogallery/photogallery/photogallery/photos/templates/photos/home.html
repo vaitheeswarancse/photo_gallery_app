@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header>
+    <h1>Photo Gallery</h1>
+    <div class="auth-links">
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+        {% endif %}
+    </div>
+</header>
+
+<section class="search-section">
+    <form method="get">
+        <input type="text" name="q" placeholder="Search..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<div class="gallery">
+    {% for photo in photos %}
+    <div class="gallery-card">
+        <img src="{{ photo.image.url }}" alt="{{ photo.title }}">
+        <div class="card-content">
+            <h3>{{ photo.title }}</h3>
+            <p>{{ photo.description }}</p>
+            {% if photo.tags %}
+            <div class="tags">Tags: {{ photo.tags }}</div>
+            {% endif %}
+        </div>
+        <div class="card-actions">
+            {% if user.is_superuser or user == photo.user %}
+            <a class="btn-edit" href="{% url 'edit_image' photo.id %}">Edit</a>
+            {% endif %}
+            {% if user.is_superuser %}
+            <a class="btn-delete" href="{% url 'delete_image' photo.id %}">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p>No photos found.</p>
+    {% endfor %}
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    {% if user.is_authenticated %}
+    <a class="btn-upload" href="{% url 'upload_image' %}">Upload New Photo</a>
+    {% endif %}
+</div>
+
+</body>
+</html>

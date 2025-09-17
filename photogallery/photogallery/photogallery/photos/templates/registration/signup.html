@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - Photo Gallery</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<style>
+/* Modern Signup Form */
+.signup-container {
+    background: #fff;
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    font-family: 'Inter', sans-serif;
+}
+
+.signup-container h2 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.signup-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.signup-container input {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.signup-container input:focus {
+    border-color: #2563eb;
+    outline: none;
+}
+
+.btn-signup {
+    background: #2563eb;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-signup:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.signup-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.signup-footer a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.signup-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Error styling */
+.errorlist {
+    color: red;
+    font-size: 0.85rem;
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+</style>
+</head>
+<body>
+<div class="signup-container">
+    <h2>Create Account</h2>
+    <form method="post">
+        {% csrf_token %}
+        
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+        <ul class="errorlist">
+            {% for error in form.username.errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <label for="id_password1">Password</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+        <ul class="errorlist">
+            {% for error in form.password1.errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <label for="id_password2">Confirm Password</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+        <ul class="errorlist">
+            {% for error in form.password2.errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <button type="submit" class="btn-signup">Sign Up</button>
+    </form>
+
+    <div class="signup-footer">
+        Already have an account? <a href="{% url 'login' %}">Login</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Photo Gallery</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<style>
+/* Modern Login Form */
+.login-container {
+    background: #fff;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    font-family: 'Inter', sans-serif;
+}
+
+.login-container h2 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-container input {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.login-container input:focus {
+    border-color: #2563eb;
+    outline: none;
+}
+
+.btn-login {
+    background: #2563eb;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-login:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.login-footer a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Error styling */
+.errorlist {
+    color: red;
+    font-size: 0.85rem;
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+</style>
+</head>
+<body>
+<div class="login-container">
+    <h2>Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+        <ul class="errorlist">
+            {% for error in form.username.errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <label for="id_password">Password</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+        <ul class="errorlist">
+            {% for error in form.password.errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <div class="login-footer">
+        Don't have an account? <a href="{% url 'signup' %}">Sign Up</a>
+    </div>
+</div>
+</body>
+</html>

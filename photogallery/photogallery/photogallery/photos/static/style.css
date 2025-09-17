@@ -1,0 +1,326 @@
+/* ========================= */
+/* GLOBAL STYLES             */
+/* ========================= */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary: #10b981;
+  --danger: #ef4444;
+  --danger-dark: #b91c1c;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --background: #f3f4f6;
+  --card-bg: #ffffff;
+  --shadow: 0 6px 18px rgba(0,0,0,0.08);
+  --shadow-hover: 0 12px 25px rgba(0,0,0,0.12);
+  --border-radius: 12px;
+  --font-family: 'Inter', sans-serif;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--background);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ========================= */
+/* HEADER                     */
+/* ========================= */
+header {
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  padding: 25px 0;
+  box-shadow: var(--shadow);
+}
+
+/* ========================= */
+/* SEARCH BAR                 */
+/* ========================= */
+.search-bar {
+  text-align: center;
+  margin: 30px auto;
+}
+
+.search-bar input[type="text"] {
+  width: 60%;
+  max-width: 400px;
+  padding: 12px 15px;
+  border-radius: var(--border-radius);
+  border: 2px solid #d1d5db;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.search-bar input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.search-bar button {
+  padding: 12px 25px;
+  margin-left: 10px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.search-bar button:hover {
+  background: var(--primary-dark);
+}
+
+/* ========================= */
+/* UPLOAD BUTTON              */
+/* ========================= */
+.upload-btn {
+  display: block;
+  width: 220px;
+  margin: 20px auto;
+  padding: 14px;
+  background: var(--secondary);
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.upload-btn:hover {
+  background: #059669;
+  transform: translateY(-2px);
+}
+
+/* ========================= */
+/* GALLERY GRID               */
+/* ========================= */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 0 20px 50px 20px;
+}
+
+.gallery-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 18px 20px;
+}
+
+.card-content h3 {
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-size: 1.3rem;
+}
+
+.card-content p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.card-content .tags {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* ========================= */
+/* CARD ACTIONS               */
+/* ========================= */
+.card-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.card-actions a {
+  padding: 10px 18px;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s;
+}
+
+.card-actions .btn-edit {
+  background: var(--primary);
+}
+
+.card-actions .btn-edit:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.card-actions .btn-delete {
+  background: var(--danger);
+}
+
+.card-actions .btn-delete:hover {
+  background: var(--danger-dark);
+  transform: translateY(-2px);
+}
+
+/* ========================= */
+/* FORMS (UPLOAD / AUTH)      */
+/* ========================= */
+.form-section, .auth-section {
+  background: var(--card-bg);
+  max-width: 480px;
+  margin: 35px auto;
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.form-section h1, .auth-section h1 {
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--border-radius);
+  border: 2px solid #e5e7eb;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Buttons */
+.btn-submit, .btn-back {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--border-radius);
+  background: var(--primary);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+}
+
+.btn-submit:hover, .btn-back:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn-back {
+  background: #6b7280;
+  margin-top: 20px;
+}
+
+.btn-back:hover {
+  background: #4b5563;
+}
+
+/* Auth Forms */
+.auth-form input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: var(--border-radius);
+  border: 2px solid #e5e7eb;
+  font-size: 1rem;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.auth-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ========================= */
+/* RESPONSIVE DESIGN          */
+/* ========================= */
+@media (max-width: 768px) {
+  .search-bar input[type="text"] {
+    width: 85%;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+  .form-section, .auth-section {
+    margin: 20px 15px;
+    padding: 25px;
+  }
+}
